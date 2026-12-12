@@ -1,0 +1,103 @@
+{
+  "id": "django",
+  "name": "Django",
+  "version": "1.0.0",
+  "tier": 2,
+  "beats": [
+    "html-tailwind"
+  ],
+  "description": "Django templates.",
+  "detect": {
+    "files": [
+      "manage.py",
+      "**/settings.py",
+      "**/templates/**/*.html"
+    ],
+    "python": [
+      "django",
+      "Django"
+    ],
+    "weights": {
+      "file": 0.3,
+      "dep": 0.5
+    }
+  },
+  "devServer": {
+    "command": "python manage.py runserver 127.0.0.1:8000",
+    "url": "http://127.0.0.1:8000",
+    "alternatives": [
+      {
+        "when": "uv.lock",
+        "command": "uv run python manage.py runserver 127.0.0.1:8000"
+      },
+      {
+        "when": "poetry.lock",
+        "command": "poetry run python manage.py runserver 127.0.0.1:8000"
+      }
+    ]
+  },
+  "mapping": [
+    {
+      "kind": "template-comments",
+      "marker": "aotus-src"
+    },
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "**/templates/components/**/*.html",
+      "**/templates/includes/**/*.html"
+    ],
+    "exclude": [
+      "**/site-packages/**",
+      ".venv/**"
+    ],
+    "kind": "django-include"
+  },
+  "styling": [
+    {
+      "glob": "*.html",
+      "kind": "template-class"
+    }
+  ],
+  "tokenSinks": [
+    {
+      "kind": "css-vars",
+      "path": "static/css/main.css"
+    }
+  ],
+  "helpers": [
+    {
+      "id": "django-aotus-source",
+      "description": "Template loader wrapper that starts each rendered project template with <!-- aotus-src: path:1:1 -->.",
+      "files": [
+        "aotus_source_django.py"
+      ],
+      "install": "django-loader",
+      "devGuard": "settings.DEBUG is True"
+    }
+  ],
+  "stripCheck": {
+    "build": [
+      "python manage.py collectstatic --noinput"
+    ],
+    "outputGlobs": [
+      "staticfiles/**/*.{js,css,html}"
+    ]
+  },
+  "promote": {
+    "routeFile": "templates/pages/{kebab}.html",
+    "indexFile": "templates/pages/home.html",
+    "componentFile": "templates/components/{kebab}.html",
+    "assetDir": "static/assets/",
+    "assetUrl": "/static/assets/",
+    "fontDir": "static/fonts/",
+    "fontInstall": "font-face",
+    "fontCss": "static/css/fonts.css",
+    "motion": "css",
+    "rules": "Write templates that extend base.html. Add a TemplateView path in urls.py. Use {% static %} for assets. Reuse components from components.json."
+  },
+  "editRulesFile": "skills/django-design/SKILL.md"
+}
