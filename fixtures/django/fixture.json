@@ -14,5 +14,19 @@
         }
       ]
     }
-  ]
+  ],
+  "project": {
+    "acme/settings.py": "INSTALLED_APPS = []\n",
+    "manage.py": "#!/usr/bin/env python\n",
+    "requirements.txt": "Django>=5.2\n",
+    "templates/base.html": "<body>\n  {% block content %}{% endblock %}\n</body>\n",
+    "templates/components/card.html": "<div class=\"card\">{{ text }}</div>\n",
+    "templates/pages/home.html": "{% extends 'base.html' %}\n{% block content %}<h1>Django home</h1>{% endblock %}\n"
+  },
+  "production": {
+    "staticfiles/app.js": "console.log(\"django\");\n"
+  },
+  "rendered": {
+    "index.html": "<!-- aotus-src: templates/base.html:1:1 --><body><!-- aotus-src: templates/pages/home.html:2:22 --><h1 id=\"title\">Django home</h1><!-- aotus-src: templates/components/card.html:1:1 --><div id=\"card\" class=\"card\">Hi</div></body>\n"
+  }
 }
